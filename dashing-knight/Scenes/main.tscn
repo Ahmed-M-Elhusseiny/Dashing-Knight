@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://36ri501i52yc"]
+
+[ext_resource type="PackedScene" uid="uid://tmmv5mshb1dy" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://g1k1s4k00v32" path="res://Scripts/CamShake.gd" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://bhdchku43qcpj" path="res://Scenes/dummy_turret.tscn" id="3_8gbba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(1149, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(5.375, 660.5)
+
+[node name="main" type="Node2D" unique_id=234736847]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=900907863]
+offset_left = -576.0
+offset_top = -334.0
+offset_right = 578.0
+offset_bottom = 331.0
+pivot_offset = Vector2(100000, 0)
+color = Color(0.07058824, 0.078431375, 0.11372549, 1)
+
+[node name="Arena walls" type="StaticBody2D" parent="ColorRect" unique_id=1669479668]
+position = Vector2(497, 475)
+
+[node name="TopWall" type="CollisionShape2D" parent="ColorRect/Arena walls" unique_id=1843990700]
+position = Vector2(77, -469)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="BottomWall" type="CollisionShape2D" parent="ColorRect/Arena walls" unique_id=1557570708]
+position = Vector2(82.5, 186)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="LeftWall" type="CollisionShape2D" parent="ColorRect/Arena walls" unique_id=1463954691]
+position = Vector2(-494.6875, -140.5)
+shape = SubResource("RectangleShape2D_riqys")
+
+[node name="RightWall" type="CollisionShape2D" parent="ColorRect/Arena walls" unique_id=1350433285]
+position = Vector2(654, -144.75)
+shape = SubResource("RectangleShape2D_riqys")
+
+[node name="PlayerCube" parent="." unique_id=467330784 instance=ExtResource("1_jjgbg")]
+charge_cooldown = 0.25
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=849076602]
+script = ExtResource("2_bo1nx")
+
+[node name="DummyTurret" parent="." unique_id=1579930525 instance=ExtResource("3_8gbba")]
+position = Vector2(-10, -191)
+
+[node name="DummyTurret2" parent="." unique_id=1031252747 instance=ExtResource("3_8gbba")]
+position = Vector2(360, -86)
+
+[node name="DummyTurret3" parent="." unique_id=53307952 instance=ExtResource("3_8gbba")]
+position = Vector2(-338, -134)
+
+[node name="DummyTurret4" parent="." unique_id=2044921085 instance=ExtResource("3_8gbba")]
+position = Vector2(-266, 115)
+is_armored = true

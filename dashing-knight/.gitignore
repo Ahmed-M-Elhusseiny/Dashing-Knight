@@ -1,5 +1,6 @@
 # Godot 4+ specific ignores
 .godot/
+.nomedia
 
 # Godot-specific ignores
 *.translation
@@ -12,3 +13,9 @@ mono_crash.*.json
 # System/OS-specific ignores
 .DS_Store
 Thumbs.db
+
+# Export builds & OS junk
+build/
+exports/
+*.apk
+*.aab
