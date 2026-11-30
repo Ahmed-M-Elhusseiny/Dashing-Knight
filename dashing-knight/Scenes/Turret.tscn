@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cm3r8g2w5byno"]
+
+[ext_resource type="Script" uid="uid://856lfpm6rrsw" path="res://Scripts/turret.gd" id="1_8m3st"]
+[ext_resource type="PackedScene" uid="uid://d3gvmago6djq6" path="res://Scenes/projectile.tscn" id="2_64uvh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+radius = 23.0
+
+[node name="Turret" type="Area2D" unique_id=1579930525 node_paths=PackedStringArray("muzzle", "fire_timer", "visual_pivot")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_8m3st")
+projectile_scene = ExtResource("2_64uvh")
+muzzle = NodePath("VisualPivot/Muzzle")
+fire_timer = NodePath("FireTimer")
+visual_pivot = NodePath("VisualPivot")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1397423014]
+shape = SubResource("CircleShape2D_riqys")
+
+[node name="VisualPivot" type="Node2D" parent="." unique_id=350655442]
+
+[node name="Body" type="Polygon2D" parent="VisualPivot" unique_id=1220911707]
+color = Color(1, 0.23137255, 0.36078432, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+uv = PackedVector2Array(129.5, 18)
+
+[node name="Muzzle" type="Marker2D" parent="VisualPivot" unique_id=135821304]
+position = Vector2(16, 0)
+
+[node name="FireTimer" type="Timer" parent="." unique_id=309986163]
+wait_time = 1.2
+autostart = true

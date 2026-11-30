@@ -9,6 +9,7 @@ radius = 23.0
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_5jdhd")
+impact_stop = 0.45
 visual_pivot = NodePath("VisualPivot")
 body_poly = NodePath("VisualPivot/Body")
 collider = NodePath("CollisionShape2D")

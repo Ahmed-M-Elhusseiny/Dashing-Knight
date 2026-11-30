@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d3gvmago6djq6"]
+
+[ext_resource type="Script" uid="uid://blflsq8exkt5o" path="res://Scripts/projectile.gd" id="1_f8cdk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
+radius = 2.0
+height = 12.0
+
+[node name="Projectile" type="Area2D" unique_id=1064146970]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_f8cdk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=602039323]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_bhunq")
+
+[node name="VisualPivot" type="Node2D" parent="." unique_id=426551169]
+
+[node name="Body" type="Polygon2D" parent="VisualPivot" unique_id=387383485]
+position = Vector2(-0.35294104, -0.42857146)
+scale = Vector2(0.7058824, 0.85714287)
+polygon = PackedVector2Array(-8, -3, -8, 4, 9, 4, 9, -3)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1380978231]

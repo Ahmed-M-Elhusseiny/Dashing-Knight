@@ -142,7 +142,7 @@ func _on_dash_hitbox_area_entered(area: Area2D) -> void:
 	if not is_dashing:
 		return
 
-	var target: Node = area.get_parent()
+	var target: Node = area
 	if target in _pierced_targets_this_dash:
 		return
 	_pierced_targets_this_dash.append(target)

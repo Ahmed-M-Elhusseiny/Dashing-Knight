@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://tmmv5mshb1dy"]
+
+[ext_resource type="Script" uid="uid://h23o7wh6koii" path="res://Scripts/player.gd" id="1_6t5aa"]
+[ext_resource type="Script" uid="uid://bg04yoywrmdhx" path="res://Scripts/inputController.gd" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://dl2v5w4rjh4qi" path="res://Scripts/touch_overlay.gd" id="2_cvnsp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t5aa"]
+size = Vector2(28, 28)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+radius = 12.0
+
+[node name="PlayerCube" type="CharacterBody2D" unique_id=467330784 node_paths=PackedStringArray("input_controller", "visual_pivot", "aim_indicator", "dash_hitbox", "hurtbox_collider")]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_6t5aa")
+input_controller = NodePath("InputController")
+visual_pivot = NodePath("Visuals")
+aim_indicator = NodePath("AimIndicator")
+dash_hitbox = NodePath("DashHitbox")
+hurtbox_collider = NodePath("HurtBox/HurtShape")
+
+[node name="WorldCollider" type="CollisionShape2D" parent="." unique_id=14318182]
+shape = SubResource("RectangleShape2D_6t5aa")
+
+[node name="AimIndicator" type="Line2D" parent="." unique_id=732913121]
+points = PackedVector2Array(18, 0, 32, 0)
+width = 4.0
+default_color = Color(0, 0.21920356, 0.2192449, 1)
+
+[node name="Visuals" type="Node2D" parent="." unique_id=874652230]
+
+[node name="Cubebody" type="Polygon2D" parent="Visuals" unique_id=94974494]
+color = Color(0, 0.9607843, 1, 1)
+polygon = PackedVector2Array(-14, -14, 14, -14, 14, 14, -14, 14)
+
+[node name="DashHitbox" type="Area2D" parent="." unique_id=1998240515]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+
+[node name="HitShape" type="CollisionShape2D" parent="DashHitbox" unique_id=1781656984]
+shape = SubResource("CircleShape2D_bhunq")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=2041588955]
+collision_layer = 2
+collision_mask = 8
+
+[node name="HurtShape" type="CollisionShape2D" parent="HurtBox" unique_id=1712700041]
+shape = SubResource("CircleShape2D_riqys")
+
+[node name="InputController" type="Node" parent="." unique_id=149074443]
+script = ExtResource("1_v0iea")
+
+[node name="TouchHUD" type="CanvasLayer" parent="." unique_id=1463691996]
+
+[node name="TouchOverlay" type="Control" parent="TouchHUD" unique_id=1649674148 node_paths=PackedStringArray("input_controller")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_cvnsp")
+input_controller = NodePath("../../InputController")

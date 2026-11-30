@@ -6,6 +6,7 @@ extends Area2D
 ## Turn this ON on a second dummy in the room to test your Armored Ricochet!
 @export var is_armored: bool = false
 @export var respawn_delay: float = 1.2
+@export var impact_stop: float = 0.045
 
 @export_group("References")
 @export var visual_pivot: Node2D
@@ -26,7 +27,7 @@ func _ready() -> void:
 ## Exact contract called by PlayerCube._on_dash_hitbox_area_entered()
 func take_dash_hit(damage: int, _hit_dir: Vector2) -> Dictionary:
 	# 1. Juicy Hitstop (brief 45ms freeze-frame so hits feel heavy)
-	_trigger_hitstop(0.045)
+	_trigger_hitstop(impact_stop)
 
 	# 2. Screen Shake hook (if Main Camera has trigger_shake)
 	var cam: Camera2D = get_viewport().get_camera_2d()
