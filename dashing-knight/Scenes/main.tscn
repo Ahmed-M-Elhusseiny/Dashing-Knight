@@ -2,8 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://tmmv5mshb1dy" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://g1k1s4k00v32" path="res://Scripts/CamShake.gd" id="2_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://bhdchku43qcpj" path="res://Scenes/dummy_turret.tscn" id="3_8gbba"]
-[ext_resource type="PackedScene" uid="uid://d3gvmago6djq6" path="res://Scenes/projectile.tscn" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cm3r8g2w5byno" path="res://Scenes/Turret.tscn" id="5_kry3j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
@@ -48,25 +46,18 @@ charge_cooldown = 0.25
 [node name="Camera2D" type="Camera2D" parent="." unique_id=849076602]
 script = ExtResource("2_bo1nx")
 
-[node name="DummyTurret" parent="." unique_id=1579930525 instance=ExtResource("3_8gbba")]
-visible = false
-position = Vector2(-271, -136)
-
-[node name="DummyTurret2" parent="." unique_id=1031252747 instance=ExtResource("3_8gbba")]
-visible = false
-position = Vector2(360, -86)
-
-[node name="DummyTurret3" parent="." unique_id=53307952 instance=ExtResource("3_8gbba")]
-visible = false
-position = Vector2(-338, -134)
-
-[node name="DummyTurret4" parent="." unique_id=2044921085 instance=ExtResource("3_8gbba")]
-visible = false
-position = Vector2(-266, 115)
-is_armored = true
-
-[node name="Projectile" parent="." unique_id=1064146970 instance=ExtResource("4_jjvhh")]
-position = Vector2(-143, -1)
-
 [node name="Turret" parent="." unique_id=312159689 node_paths=PackedStringArray("target") instance=ExtResource("5_kry3j")]
+position = Vector2(286, -148)
+target = NodePath("../PlayerCube")
+
+[node name="Turret2" parent="." unique_id=1579930525 node_paths=PackedStringArray("target") instance=ExtResource("5_kry3j")]
+position = Vector2(-361, 107)
+target = NodePath("../PlayerCube")
+
+[node name="Turret3" parent="." unique_id=1592854185 node_paths=PackedStringArray("target") instance=ExtResource("5_kry3j")]
+position = Vector2(-361, -154)
+target = NodePath("../PlayerCube")
+
+[node name="Turret4" parent="." unique_id=2058184931 node_paths=PackedStringArray("target") instance=ExtResource("5_kry3j")]
+position = Vector2(286, 156)
 target = NodePath("../PlayerCube")

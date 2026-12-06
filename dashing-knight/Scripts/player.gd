@@ -3,6 +3,12 @@ extends CharacterBody2D
 
 signal charges_changed(current: int, maximum: int)
 signal dashed()
+signal hp_changed(current: int, maximum:int)
+signal died()
+
+@export_group("Health")
+@export var max_hp: int = 3
+var current_hp: int
 
 @export_group("References")
 @export var input_controller: InputController
@@ -19,6 +25,7 @@ signal dashed()
 ## Lower = longer icy slide; Higher = tighter stop
 @export var drift_friction: float = 650.0
 @export var dash_damage: int = 1
+@export var dash_linger_duration: float = 0.08
 
 @export_group("Dash Charges")
 @export var max_charges: int = 2
@@ -31,6 +38,7 @@ var current_charges: int
 var is_dashing: bool = false
 
 var _dash_timer: float = 0.0
+var _linger_timer: float = 0.0
 var _recharge_timer: float = 0.0
 var _dash_dir: Vector2 = Vector2.RIGHT
 # Tracks targets already hit during THIS single dash so piercing doesn't hit 1 turret 8 times
@@ -40,6 +48,8 @@ var _pierced_targets_this_dash: Array[Node] = []
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	current_charges = max_charges
+	current_hp = max_hp
+	hp_changed.emit(current_hp, max_hp)
 	_set_dash_combat_state(false)
 	dash_hitbox.area_entered.connect(_on_dash_hitbox_area_entered)
 	charges_changed.emit(current_charges, max_charges)
@@ -60,10 +70,8 @@ func _physics_process(delta: float) -> void:
 
 	# 3. Handle Active Dash vs. Post-Dash Arcade Drift
 	if is_dashing:
-		_dash_timer -= delta
 		velocity = _dash_dir * dash_speed
-		if _dash_timer <= 0.0:
-			_end_dash()
+
 	else:
 		# Smooth top-down ice/arcade deceleration
 		velocity = velocity.move_toward(Vector2.ZERO, drift_friction * delta)
@@ -72,8 +80,17 @@ func _physics_process(delta: float) -> void:
 	# 4. Recover visual squash-and-stretch back to (1, 1)
 	if visual_pivot:
 		visual_pivot.scale = visual_pivot.scale.lerp(Vector2.ONE, 18.0 * delta)
+		visual_pivot.skew = lerpf(visual_pivot.skew, 0.0, 18.0 * delta)
 
 	move_and_slide()
+	if is_dashing:
+		_dash_timer -= delta
+		if _dash_timer <= 0.0:
+			_end_dash()
+	elif _linger_timer > 0.0:
+		_linger_timer -= delta
+		if _linger_timer <= 0.0:
+			_set_dash_combat_state(false)
 
 	# Optional: If dashing straight into a SOLID WALL, slide or bounce cleanly instead of sticking
 	if is_dashing and get_slide_collision_count() > 0:
@@ -88,6 +105,7 @@ func _start_dash(dir: Vector2) -> void:
 	_dash_dir = dir.normalized() if dir.length_squared() > 0.001 else Vector2.RIGHT
 	_dash_timer = dash_duration
 	_pierced_targets_this_dash.clear()
+	_linger_timer = 0.0
 
 	current_charges -= 1
 	charges_changed.emit(current_charges, max_charges)
@@ -106,7 +124,7 @@ func _start_dash(dir: Vector2) -> void:
 
 func _end_dash() -> void:
 	is_dashing = false
-	_set_dash_combat_state(false)
+	_linger_timer = dash_linger_duration
 	# Bleed high burst speed down into controllable top-down drift
 	velocity = _dash_dir * exit_drift_speed
 	if visual_pivot:
@@ -139,9 +157,9 @@ func _set_dash_combat_state(active: bool) -> void:
 
 
 func _on_dash_hitbox_area_entered(area: Area2D) -> void:
-	if not is_dashing:
+	if not is_dashing and _linger_timer <= 0.0:
 		return
-
+	
 	var target: Node = area
 	if target in _pierced_targets_this_dash:
 		return
@@ -164,8 +182,28 @@ func _on_dash_hitbox_area_entered(area: Area2D) -> void:
 func trigger_armored_bounce(surface_normal: Vector2) -> void:
 	is_dashing = false
 	_set_dash_combat_state(false)
+	_linger_timer = 0.0
 	var reflect_dir: Vector2 = _dash_dir.bounce(surface_normal).normalized()
 	velocity = reflect_dir * bounce_speed
 	if visual_pivot:
 		visual_pivot.rotation = 0.0
 		visual_pivot.scale = Vector2(0.65, 1.35) # Impact squish!
+
+func take_hit(damage: int, direction: Vector2 = Vector2.ZERO) -> void:
+	if is_dashing:
+		return
+	if _linger_timer > 0.0:
+		return
+	if current_hp <= 0:
+		return
+	current_hp = maxi(current_hp - damage, 0)
+	hp_changed.emit(current_hp, max_hp)
+	var cam: Camera2D = get_viewport().get_camera_2d()
+	if cam and cam.has_method("trigger_shake"):
+		cam.trigger_shake(7.0)
+	if visual_pivot:
+		visual_pivot.scale = Vector2(2.35, 1.65)
+		visual_pivot.skew = direction.x
+	if current_hp <= 0:
+		died.emit()
+		get_tree().call_deferred("reload_current_scene")
