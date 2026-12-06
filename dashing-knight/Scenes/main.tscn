@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://36ri501i52yc"]
 
 [ext_resource type="PackedScene" uid="uid://tmmv5mshb1dy" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bnmekl2ralrgt" path="res://Scripts/hud.gd" id="1_kry3j"]
 [ext_resource type="Script" uid="uid://g1k1s4k00v32" path="res://Scripts/CamShake.gd" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://cyqsfv7ucvku2" path="res://Scripts/wave_manager.gd" id="3_8gbba"]
 [ext_resource type="PackedScene" uid="uid://cm3r8g2w5byno" path="res://Scenes/Turret.tscn" id="5_kry3j"]
@@ -39,6 +40,43 @@ shape = SubResource("RectangleShape2D_riqys")
 [node name="RightWall" type="CollisionShape2D" parent="ColorRect/Arena walls" unique_id=1350433285]
 position = Vector2(654, -144.75)
 shape = SubResource("RectangleShape2D_riqys")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1031856131 node_paths=PackedStringArray("player", "wave_manager", "hp_label", "charges_label", "wave_label")]
+script = ExtResource("1_kry3j")
+player = NodePath("../PlayerCube")
+wave_manager = NodePath("../WaveManager")
+hp_label = NodePath("Control/VBoxContainer/HPLabel")
+charges_label = NodePath("Control/VBoxContainer/ChargesLabel")
+wave_label = NodePath("Control/VBoxContainer/WaveLabel")
+
+[node name="Control" type="Control" parent="HUD" unique_id=197624625]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Control" unique_id=1520288873]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 60.0
+
+[node name="HPLabel" type="Label" parent="HUD/Control/VBoxContainer" unique_id=206126463]
+layout_mode = 2
+text = "HP: 3/3"
+
+[node name="ChargesLabel" type="Label" parent="HUD/Control/VBoxContainer" unique_id=1243956343]
+layout_mode = 2
+text = "Dash: 2/2"
+
+[node name="WaveLabel" type="Label" parent="HUD/Control/VBoxContainer" unique_id=1166051090]
+layout_mode = 2
+text = "WAVE 1
+"
 
 [node name="PlayerCube" parent="." unique_id=467330784 instance=ExtResource("1_jjgbg")]
 dash_duration = 0.15
