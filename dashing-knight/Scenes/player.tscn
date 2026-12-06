@@ -13,7 +13,7 @@ radius = 20.024984
 [sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
 radius = 12.0
 
-[node name="PlayerCube" type="CharacterBody2D" unique_id=467330784 node_paths=PackedStringArray("input_controller", "visual_pivot", "aim_indicator", "dash_hitbox", "hurtbox_collider")]
+[node name="PlayerCube" type="CharacterBody2D" unique_id=467330784 node_paths=PackedStringArray("input_controller", "visual_pivot", "aim_indicator", "dash_hitbox", "hurtbox_collider") groups=["player"]]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_6t5aa")

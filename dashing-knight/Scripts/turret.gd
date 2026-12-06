@@ -1,3 +1,4 @@
+class_name Turret
 extends Area2D
 
 @export var max_hp: int = 1
@@ -22,6 +23,8 @@ func _ready() -> void:
 		target = get_tree().get_first_node_in_group("player")
 
 func _on_fire_timer_timedout() -> void:
+	if not target:
+		return
 	var projectile: Projectile = projectile_scene.instantiate()
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = muzzle.global_position
