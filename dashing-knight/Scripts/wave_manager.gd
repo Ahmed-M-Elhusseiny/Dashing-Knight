@@ -16,7 +16,8 @@ var current_wave: int = 0
 var _enemies_alive: int = 0
 
 func _ready() -> void:
-	start_next_wave.call_deferred()
+	if LeaderboardManager.has_player_name():
+		start_next_wave.call_deferred()
 
 
 func start_next_wave() -> void:
@@ -40,6 +41,8 @@ func _spawn_turret() -> void:
 	turret.global_position = _get_safe_spawn_pos()
 	_enemies_alive += 1
 	turret.tree_exited.connect(_on_enemy_died)
+	if current_wave >= 15:
+		_enemies_alive += 1
 
 func _on_enemy_died() -> void:
 	if not is_inside_tree(): return

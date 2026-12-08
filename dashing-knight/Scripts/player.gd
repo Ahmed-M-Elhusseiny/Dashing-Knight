@@ -206,8 +206,7 @@ func take_hit(damage: int, direction: Vector2 = Vector2.ZERO) -> void:
 		visual_pivot.skew = direction.x
 	if current_hp <= 0:
 		died.emit()
-		get_tree().paused = false
-		get_tree().call_deferred("reload_current_scene")
+
 
 func apply_upgrade(upgrade_id: String) -> void:
 	match upgrade_id:
