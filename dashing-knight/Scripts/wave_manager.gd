@@ -3,7 +3,9 @@ extends Node
 
 signal wave_started(wave_number: int)
 signal wave_cleared(wave_number: int)
+signal upgrade_phase_started()
 
+@export var waves_per_upgrade: int = 1
 @export var turret_scene: PackedScene
 @export var player: Node2D
 @export var spawn_area: Rect2 = Rect2(-490, -245, 980, 490)
@@ -44,6 +46,9 @@ func _on_enemy_died() -> void:
 	_enemies_alive -= 1
 	if _enemies_alive <= 0:
 		wave_cleared.emit(current_wave)
+		if current_wave % waves_per_upgrade == 0:
+			upgrade_phase_started.emit()
+			return
 		await get_tree().create_timer(wave_delay).timeout
 		if not is_inside_tree(): return
 		start_next_wave()

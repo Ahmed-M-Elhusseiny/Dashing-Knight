@@ -206,4 +206,29 @@ func take_hit(damage: int, direction: Vector2 = Vector2.ZERO) -> void:
 		visual_pivot.skew = direction.x
 	if current_hp <= 0:
 		died.emit()
+		get_tree().paused = false
 		get_tree().call_deferred("reload_current_scene")
+
+func apply_upgrade(upgrade_id: String) -> void:
+	match upgrade_id:
+		"damage":
+			dash_damage += 1
+		"max_hp":
+			current_hp += 1
+			max_hp += 1
+			hp_changed.emit(current_hp, max_hp)
+		"full_heal":
+			current_hp = max_hp
+			hp_changed.emit(current_hp, max_hp)
+		"extra_charge":
+			max_charges += 1
+			refund_dash_charge(1)
+			charges_changed.emit(current_charges, max_charges)
+		"cooldown":
+			#charge_cooldown *= 0.95
+			maxf(charge_cooldown * 0.85, 0.15)
+		"swift_dash":
+			dash_speed += 150.0
+			dash_linger_duration += 0.02
+		_:
+			push_warning("Unknown upgrade: " + upgrade_id)
