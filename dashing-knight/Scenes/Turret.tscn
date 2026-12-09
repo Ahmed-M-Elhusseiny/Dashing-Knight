@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://856lfpm6rrsw" path="res://Scripts/turret.gd" id="1_8m3st"]
 [ext_resource type="PackedScene" uid="uid://d3gvmago6djq6" path="res://Scenes/projectile.tscn" id="2_64uvh"]
+[ext_resource type="PackedScene" uid="uid://dky1s3wnf8qyp" path="res://Scenes/death_burst.tscn" id="3_i4wwf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
 radius = 23.0
@@ -14,6 +15,7 @@ projectile_scene = ExtResource("2_64uvh")
 muzzle = NodePath("VisualPivot/Muzzle")
 fire_timer = NodePath("FireTimer")
 visual_pivot = NodePath("VisualPivot")
+death_burst_scene = ExtResource("3_i4wwf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1397423014]
 shape = SubResource("CircleShape2D_riqys")
