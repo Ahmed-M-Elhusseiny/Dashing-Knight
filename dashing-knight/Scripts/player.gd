@@ -5,6 +5,7 @@ signal charges_changed(current: int, maximum: int)
 signal dashed()
 signal hp_changed(current: int, maximum:int)
 signal died()
+signal cooldown_progressed(ratio:float)
 
 @export_group("Health")
 @export var max_hp: int = 3
@@ -109,6 +110,7 @@ func _start_dash(dir: Vector2) -> void:
 
 	current_charges -= 1
 	charges_changed.emit(current_charges, max_charges)
+	cooldown_progressed.emit(clampf(_recharge_timer/charge_cooldown, 0.0, 1.0))
 
 	_set_dash_combat_state(true)
 
@@ -138,8 +140,13 @@ func _handle_recharge(delta: float) -> void:
 		if _recharge_timer >= charge_cooldown:
 			_recharge_timer = 0.0
 			refund_dash_charge(1)
+		if current_charges >= max_charges:
+			cooldown_progressed.emit(1.0)
+		else:
+			cooldown_progressed.emit(clampf(_recharge_timer / charge_cooldown, 0.0, 1.0))
 	else:
 		_recharge_timer = 0.0
+		cooldown_progressed.emit(1.0)
 
 
 func refund_dash_charge(amount: int = 1) -> void:
@@ -225,7 +232,7 @@ func apply_upgrade(upgrade_id: String) -> void:
 			charges_changed.emit(current_charges, max_charges)
 		"cooldown":
 			#charge_cooldown *= 0.95
-			maxf(charge_cooldown * 0.85, 0.15)
+			charge_cooldown = maxf(charge_cooldown * 0.85, 0.15)
 		"swift_dash":
 			dash_speed += 150.0
 			dash_linger_duration += 0.02

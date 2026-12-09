@@ -36,8 +36,8 @@ func _get_safe_spawn_pos() -> Vector2:
 
 func _spawn_turret() -> void:
 	var turret: Turret = turret_scene.instantiate()
-	#turret.max_hp = 1 + (current_wave / 6)
-	turret.max_hp = 6
+	turret.max_hp = 1 + (current_wave / 6)
+	#turret.max_hp = 6
 	get_tree().current_scene.add_child(turret)
 	turret.global_position = _get_safe_spawn_pos()
 	_enemies_alive += 1

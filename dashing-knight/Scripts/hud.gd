@@ -6,9 +6,13 @@ extends CanvasLayer
 @export var hp_label: Label
 @export var charges_label: Label
 @export var wave_label: Label
+@export var cooldown_bar: ProgressBar
 
 func _ready() -> void:
+	if cooldown_bar:
+		cooldown_bar.value = 1.0
 	if player:
+		player.cooldown_progressed.connect(_on_cooldown_progressed)
 		player.hp_changed.connect(_on_hp_changed)
 		player.charges_changed.connect(_on_charges_changed)
 		_on_hp_changed(player.current_hp, player.max_hp)
@@ -28,3 +32,7 @@ func _on_wave_started(wave_number: int) -> void:
 
 func _on_wave_cleared(wave_number: int) -> void:
 	wave_label.text = ("Wave: %d Cleared!" % [wave_number]) 
+
+func _on_cooldown_progressed(ratio:float):
+	if cooldown_bar:
+		cooldown_bar.value = ratio

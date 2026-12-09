@@ -43,13 +43,14 @@ shape = SubResource("RectangleShape2D_riqys")
 position = Vector2(654, -144.75)
 shape = SubResource("RectangleShape2D_riqys")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1031856131 node_paths=PackedStringArray("player", "wave_manager", "hp_label", "charges_label", "wave_label")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1031856131 node_paths=PackedStringArray("player", "wave_manager", "hp_label", "charges_label", "wave_label", "cooldown_bar")]
 script = ExtResource("1_kry3j")
 player = NodePath("../PlayerCube")
 wave_manager = NodePath("../WaveManager")
 hp_label = NodePath("Control/VBoxContainer/HPLabel")
 charges_label = NodePath("Control/VBoxContainer/ChargesLabel")
 wave_label = NodePath("Control/VBoxContainer/WaveLabel")
+cooldown_bar = NodePath("Control/VBoxContainer/ProgressBar")
 
 [node name="Control" type="Control" parent="HUD" unique_id=197624625]
 layout_mode = 3
@@ -74,6 +75,12 @@ text = "HP: 3/3"
 [node name="ChargesLabel" type="Label" parent="HUD/Control/VBoxContainer" unique_id=1243956343]
 layout_mode = 2
 text = "Dash: 2/2"
+
+[node name="ProgressBar" type="ProgressBar" parent="HUD/Control/VBoxContainer" unique_id=1394336211]
+custom_minimum_size = Vector2(120, 10)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
 
 [node name="WaveLabel" type="Label" parent="HUD/Control/VBoxContainer" unique_id=1166051090]
 layout_mode = 2
